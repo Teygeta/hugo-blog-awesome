@@ -48,6 +48,11 @@
     {{ template "_internal/google_analytics.html" . }}
     {{- end -}}
 
+    {{/* Cloudflare Web Analytics */}}
+    {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ef20e93bc5fc453bacfc804a40865bbb"}'></script><!-- End Cloudflare Web Analytics -->
+    {{- end -}}
+
     {{/* Extend head with user supplied partial */}}
     {{ if templates.Exists "partials/custom-head.html" }}
       {{ partial "custom-head.html" . }}
